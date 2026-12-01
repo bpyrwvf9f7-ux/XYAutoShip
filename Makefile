@@ -14,7 +14,7 @@ XYAutoShip_FILES = Tweak.xm \
                    XYASConfigVC.m \
                    XYASDeliveryEngine.m
 
-XYAutoShip_CFLAGS = -fobjc-arc -Wno-unused-parameter
+XYAutoShip_CFLAGS = -fobjc-arc -Wno-unused-parameter -Wno-deprecated-declarations
 XYAutoShip_FRAMEWORKS = UIKit Foundation
 
 include $(THEOS_MAKE_PATH)/tweak.mk
