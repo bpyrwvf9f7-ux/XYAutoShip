@@ -1,0 +1,75 @@
+name: Build XYAutoShip
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: ${{ matrix.scheme }}
+    runs-on: macos-14
+    strategy:
+      fail-fast: false
+      matrix:
+        scheme: [ rootful, rootless ]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          brew install ldid xz || true
+          ldid -h >/dev/null 2>&1 || true
+
+      - name: Cache Theos
+        id: cache-theos
+        uses: actions/cache@v4
+        with:
+          path: ~/theos
+          key: theos-macos-16.5-v1
+
+      - name: Install Theos
+        if: steps.cache-theos.outputs.cache-hit != 'true'
+        run: |
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$HOME/theos"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git "$HOME/sdks-src"
+          cd "$HOME/sdks-src"
+          git sparse-checkout set iPhoneOS16.5.sdk
+          mkdir -p "$HOME/theos/sdks"
+          cp -R *.sdk "$HOME/theos/sdks/" || true
+
+      - name: Setup env
+        run: |
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+          echo "$HOME/theos/bin" >> "$GITHUB_PATH"
+
+      - name: Build (${{ matrix.scheme }})
+        run: |
+          if [ "${{ matrix.scheme }}" = "rootful" ]; then
+            make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=
+          else
+            make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+          fi
+
+      - name: Package info
+        run: |
+          for deb in packages/*.deb; do
+            echo "== $deb"
+            cat .theos/_/DEBIAN/control 2>/dev/null || true
+            ls -l "$deb"
+          done
+
+      - name: Collect packages
+        run: |
+          mkdir -p out
+          cp packages/*.deb out/ 2>/dev/null || true
+          ls -l out
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: XYAutoShip-${{ matrix.scheme }}
+          path: out/*.deb
+          if-no-files-found: error
