@@ -1,0 +1,9 @@
+Package: com.yg.xyautoship
+Name: XYAutoShip 闲鱼自动发货
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: 独立开发的闲鱼自动发货插件。悬浮菜单管理已上架商品，每个商品独立卡密池，后台自动检测已付款未发货订单并按“昵称+卡密”模板自动发送。运行时自适应，不依赖私有 API。
+Maintainer: YG
+Author: YG
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader
