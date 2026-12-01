@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>pending_status</key>
+	<array>
+		<string>待发货</string>
+		<string>买家已付款</string>
+		<string>已付款</string>
+		<string>待发货</string>
+		<string>等待发货</string>
+		<string>发货</string>
+	</array>
+	<key>paid_exclude</key>
+	<array>
+		<string>待付款</string>
+		<string>已关闭</string>
+		<string>已取消</string>
+		<string>已退款</string>
+		<string>交易关闭</string>
+	</array>
+	<key>nick_markers</key>
+	<array>
+		<string>昵称</string>
+		<string>买家</string>
+		<string>用户</string>
+	</array>
+	<key>input_placeholders</key>
+	<array>
+		<string>输入</string>
+		<string>发送消息</string>
+		<string>说点什么</string>
+		<string>聊天</string>
+	</array>
+	<key>send_titles</key>
+	<array>
+		<string>发送</string>
+		<string>发 送</string>
+		<string>send</string>
+	</array>
+	<key>refresh_titles</key>
+	<array>
+		<string>刷新</string>
+		<string>已上架</string>
+		<string>我发布的</string>
+		<string>宝贝管理</string>
+	</array>
+</dict>
+</plist>
